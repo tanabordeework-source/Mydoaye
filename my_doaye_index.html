@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>My doaye | Beauty Appointment</title>
+  <style>
+    :root{
+      --bg:#fbf8ff;
+      --card:#ffffff;
+      --ink:#3e3762;
+      --muted:#968ebd;
+      --line:#eee9fb;
+      --pink:#ff77bd;
+      --pink2:#ff9bd1;
+      --violet:#8f7cff;
+      --violet2:#b38cff;
+      --blue:#76a9ff;
+      --mint:#78ead7;
+      --cream:#fff2dd;
+      --danger:#ff7a9a;
+      --warn:#ffb15f;
+      --ok:#50d7ae;
+      --shadow:0 22px 55px rgba(116,93,190,.16);
+      --soft:0 12px 32px rgba(116,93,190,.12);
+      --radius:26px;
+      --radius2:18px;
+      --safe-bottom:env(safe-area-inset-bottom, 0px);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Thai",Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,119,189,.18), transparent 34%),
+        radial-gradient(circle at 90% 8%, rgba(143,124,255,.2), transparent 31%),
+        linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+      overflow-x:hidden;
+    }
+    button,input,select,textarea{font:inherit}
+    button{border:0;cursor:pointer}
+    .app{
+      width:min(100%,430px);
+      min-height:100vh;
+      margin:0 auto;
+      position:relative;
+      padding:16px 16px calc(94px + var(--safe-bottom));
+    }
+    .desktop-note{
+      display:none;
+      position:fixed;left:24px;top:24px;max-width:300px;background:#fff;border:1px solid var(--line);
+      border-radius:22px;padding:16px;box-shadow:var(--soft);color:var(--muted);line-height:1.5;
+    }
+    @media (min-width: 900px){.desktop-note{display:block}.app{filter:drop-shadow(0 25px 60px rgba(110,94,170,.18));}}
+
+    /* Splash */
+    .splash{
+      position:fixed;inset:0;z-index:99;display:grid;place-items:center;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,119,189,.22), transparent 35%),
+        radial-gradient(circle at 80% 25%, rgba(118,169,255,.23), transparent 38%),
+        linear-gradient(155deg,#fff 0%,#fbf5ff 55%,#fff7fb 100%);
+      transition:opacity .45s ease, visibility .45s ease;
+    }
+    .splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-card{
+      width:min(84vw,340px);padding:32px 26px;border-radius:34px;background:rgba(255,255,255,.72);
+      backdrop-filter: blur(16px);box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;
+    }
+    .loader-card:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 120deg, transparent, rgba(255,119,189,.28), transparent, rgba(143,124,255,.28), transparent);animation:spin 4s linear infinite;}
+    .loader-content{position:relative;z-index:1}
+    .logo-bloom{width:86px;height:86px;margin:0 auto 16px;border-radius:28px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;color:#fff;box-shadow:0 16px 32px rgba(255,119,189,.28);animation:float 2.3s ease-in-out infinite;}
+    .logo-bloom span{font-size:42px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.13))}
+    .loader-title{font-size:24px;font-weight:900;letter-spacing:-.5px;margin:0}
+    .loader-sub{margin:6px 0 18px;color:var(--muted);font-weight:600}
+    .bar{height:9px;background:#f2edff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:48%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--violet),var(--mint));animation:load 1.35s ease-in-out infinite;}
+    @keyframes spin{to{transform:rotate(1turn)}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(230%)}}
+
+    /* Header */
+    .hero{position:relative;margin:0 -16px 14px;padding:18px 16px 82px;border-radius:0 0 38px 38px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#7aa1ff 0%,#9b7bff 48%,#ff77bd 100%);box-shadow:0 20px 44px rgba(143,124,255,.22);}
+    .hero:before{content:"";position:absolute;right:-52px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.18)}
+    .hero:after{content:"";position:absolute;left:-54px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+    .topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:24px}.brand h1{font-size:22px;margin:0;font-weight:900;letter-spacing:-.4px}.brand p{font-size:12px;margin:2px 0 0;opacity:.85}.bell{width:45px;height:45px;border-radius:17px;background:rgba(255,255,255,.22);display:grid;place-items:center;color:#fff;font-size:20px;position:relative}.bell:after{content:"";position:absolute;right:10px;top:10px;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+    .hero-copy{position:relative;z-index:1;margin-top:24px}.hero-copy h2{font-size:30px;line-height:1.08;margin:0;font-weight:900;letter-spacing:-.8px}.hero-copy p{margin:8px 0 0;opacity:.88;font-weight:600}.search{position:absolute;z-index:5;left:16px;right:16px;bottom:-33px;height:66px;background:#fff;border-radius:24px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;padding:0 16px}.search span{font-size:21px}.search input{flex:1;border:0;outline:0;color:var(--ink);font-weight:700;min-width:0}.search input::placeholder{color:#beb6d8}
+
+    .section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .after-hero{margin-top:48px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:22px 2px 12px}.section-head h3{margin:0;font-size:18px;letter-spacing:-.2px}.section-head .link{color:var(--violet);font-weight:800;font-size:13px;background:transparent;padding:0}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{border-radius:24px;background:rgba(255,255,255,.86);box-shadow:var(--soft);border:1px solid rgba(238,233,251,.9);padding:15px;min-height:104px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-25px;top:-25px;width:70px;height:70px;border-radius:50%;background:var(--bubble,rgba(255,119,189,.14))}.stat strong{font-size:26px;line-height:1;font-weight:950;position:relative}.stat p{margin:8px 0 0;color:var(--muted);font-weight:700;font-size:13px;line-height:1.3;position:relative}.stat .mini{margin-top:10px;font-size:12px;color:#b6add2;font-weight:700;position:relative}.pink{--bubble:rgba(255,119,189,.2)}.violet{--bubble:rgba(143,124,255,.2)}.mint{--bubble:rgba(120,234,215,.22)}.warn{--bubble:rgba(255,177,95,.2)}
+
+    .quick{display:flex;gap:12px;overflow:auto;padding:2px 2px 8px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick-card{flex:0 0 92px;min-height:88px;border-radius:24px;background:#fff;box-shadow:var(--soft);border:1px solid var(--line);padding:13px 10px;text-align:center;color:var(--muted);font-weight:800}.quick-card.active{background:linear-gradient(135deg,var(--pink),#f88ccf);color:#fff;border:0;box-shadow:0 16px 32px rgba(255,119,189,.24)}.quick-card b{display:block;font-size:24px;margin-bottom:6px}.quick-card span{font-size:12px}
+
+    .card{background:rgba(255,255,255,.88);border:1px solid rgba(238,233,251,.95);border-radius:var(--radius);box-shadow:var(--soft);padding:15px}.appointment{display:flex;gap:12px;align-items:center;padding:12px;border-radius:22px;background:#fff;margin-bottom:10px;border:1px solid #f1ecfb}.appointment:last-child{margin-bottom:0}.time{width:62px;align-self:stretch;border-radius:18px;background:linear-gradient(180deg,#f8f4ff,#fff1fb);display:grid;place-items:center;text-align:center;font-weight:900;color:var(--violet);line-height:1.1}.time small{display:block;color:var(--muted);font-weight:800}.appt-main{flex:1;min-width:0}.appt-main h4{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.appt-main p{margin:4px 0;color:var(--muted);font-size:12px;font-weight:700}.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;background:#f7f2ff;color:var(--violet);font-size:11px;font-weight:900}.pill.ok{background:#eafbf6;color:#21af88}.pill.warn{background:#fff2e5;color:#e18424}.pill.danger{background:#fff0f4;color:#e94778}.pill.dark{background:#f1effb;color:#716990}.round-btn{width:42px;height:42px;border-radius:16px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 14px 24px rgba(143,124,255,.25)}
+
+    .form-grid{display:grid;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:900;margin:0 0 7px 4px}.input{width:100%;border:1px solid #e9e2f7;background:#fff;border-radius:18px;min-height:52px;padding:0 14px;outline:0;color:var(--ink);font-weight:750;box-shadow:0 7px 18px rgba(116,93,190,.05)}textarea.input{padding:14px;min-height:88px;resize:none}.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn-primary{height:56px;border-radius:20px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;font-weight:950;box-shadow:0 16px 32px rgba(143,124,255,.24);width:100%;}.btn-ghost{height:50px;border-radius:18px;background:#f8f4ff;color:var(--violet);font-weight:900;width:100%}.btn-line{height:48px;border-radius:18px;background:linear-gradient(135deg,#5ce0c8,#69b7ff);color:#fff;font-weight:950;width:100%;box-shadow:0 12px 25px rgba(80,215,174,.18)}
+
+    .client{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #f1ecfb;border-radius:22px;padding:12px;margin-bottom:10px}.avatar{width:46px;height:46px;border-radius:18px;background:linear-gradient(135deg,#ffcee8,#d9d0ff);display:grid;place-items:center;color:#fff;font-weight:950}.client h4{margin:0;font-size:15px}.client p{margin:4px 0 0;color:var(--muted);font-size:12px;font-weight:750}.client .right{margin-left:auto;text-align:right}.small{font-size:12px;color:var(--muted);font-weight:800}.package-meter{height:8px;background:#f0ebfb;border-radius:999px;overflow:hidden;margin-top:8px}.package-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--violet));border-radius:999px;width:var(--w,50%)}
+
+    .filter-tabs{display:flex;gap:8px;overflow:auto;margin:4px 0 14px;padding-bottom:4px}.tab-chip{flex:0 0 auto;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);padding:10px 13px;font-weight:900;font-size:12px}.tab-chip.on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0}
+
+    .flex-phone{background:#eef5ff;border-radius:30px;padding:14px;box-shadow:var(--soft)}.line-bubble{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 26px rgba(77,100,150,.12)}.line-cover{padding:18px;background:linear-gradient(135deg,#8f7cff,#ff77bd);color:#fff}.line-cover .over{font-size:12px;opacity:.85;font-weight:800}.line-cover h3{margin:6px 0 0;font-size:21px}.line-body{padding:16px}.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e5dff5;padding:9px 0;font-size:13px}.kv b{color:var(--ink)}.kv span{color:var(--muted);font-weight:750;text-align:right}.line-footer{padding:0 16px 16px}.line-btn{display:block;text-align:center;padding:13px;border-radius:16px;background:#06c755;color:#fff;font-weight:950;text-decoration:none}
+    pre{white-space:pre-wrap;word-break:break-word;background:#2f2a45;color:#fbf8ff;border-radius:20px;padding:14px;max-height:260px;overflow:auto;font-size:11px;line-height:1.55}
+
+    .bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,430px);padding:10px 12px calc(10px + var(--safe-bottom));background:rgba(255,255,255,.78);backdrop-filter: blur(18px);border-top:1px solid rgba(238,233,251,.95);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;z-index:50}.nav-item{height:62px;border-radius:20px;background:transparent;color:#b7aed2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:900}.nav-item b{font-size:21px;line-height:1}.nav-item.active{color:var(--violet);background:#f5f0ff}.nav-item.add{color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 12px 24px rgba(143,124,255,.22)}
+
+    .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);width:min(92%,390px);padding:14px 16px;border-radius:20px;background:#2f2a45;color:#fff;box-shadow:0 18px 35px rgba(47,42,69,.22);opacity:0;pointer-events:none;transition:.25s ease;z-index:80;font-weight:800}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .empty{padding:28px 18px;text-align:center;color:var(--muted);font-weight:800}.empty b{display:block;font-size:32px;margin-bottom:6px}.fade-in-up{animation:fadeUp .35s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="loader-card">
+      <div class="loader-content">
+        <div class="logo-bloom"><span>✨</span></div>
+        <h1 class="loader-title">My doaye</h1>
+        <p class="loader-sub">กำลังเตรียมคิวความสวย...</p>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="desktop-note">
+    <b>Mobile first preview</b><br>
+    หน้านี้ออกแบบให้ใช้งานบนโทรศัพท์เป็นหลัก ลองย่อหน้าจอหรือเปิดในมือถือเพื่อดูฟีลจริง
+  </aside>
+
+  <main class="app">
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">🌸</div>
+          <div>
+            <h1>My doaye</h1>
+            <p>Beauty Booking CRM</p>
+          </div>
+        </div>
+        <button class="bell" type="button" onclick="go('alerts')">🔔</button>
+      </div>
+      <div class="hero-copy">
+        <h2>จัดคิวง่าย<br>ดูแลลูกค้าไว</h2>
+        <p>ระบบนัดหมาย + แจ้งเตือนไลน์ สำหรับคลินิกความงาม</p>
+      </div>
+      <label class="search" for="globalSearch">
+        <span>🔎</span>
+        <input id="globalSearch" placeholder="ค้นหาลูกค้า / เบอร์ / บริการ" oninput="searchAll(this.value)" />
+      </label>
+    </header>
+
+    <section id="home" class="section active after-hero">
+      <div class="grid fade-in-up">
+        <div class="stat pink"><strong id="statToday">0</strong><p>นัดวันนี้</p><div class="mini">เช็คอินเร็วขึ้น</div></div>
+        <div class="stat violet"><strong id="statWait">0</strong><p>คิวรอดำเนินการ</p><div class="mini">รอแจ้งเตือน LINE</div></div>
+        <div class="stat warn"><strong id="statExpire">0</strong><p>แพ็กเกจใกล้หมด</p><div class="mini">ภายใน 7 วัน</div></div>
+        <div class="stat mint"><strong id="statClients">0</strong><p>ลูกค้าทั้งหมด</p><div class="mini">ฐานข้อมูลเบื้องต้น</div></div>
+      </div>
+
+      <div class="section-head"><h3>เมนูใช้งานเร็ว</h3><button class="link" onclick="go('add')">เพิ่มนัด</button></div>
+      <div class="quick">
+        <button class="quick-card active" onclick="go('add')"><b>➕</b><span>เพิ่มนัด</span></button>
+        <button class="quick-card" onclick="go('appointments')"><b>📅</b><span>ตารางคิว</span></button>
+        <button class="quick-card" onclick="go('clients')"><b>👩🏻</b><span>ลูกค้า</span></button>
+        <button class="quick-card" onclick="go('alerts')"><b>🔔</b><span>ใกล้หมด</span></button>
+        <button class="quick-card" onclick="go('flex')"><b>💬</b><span>Flex LINE</span></button>
+      </div>
+
+      <div class="section-head"><h3>คิวนัดล่าสุด</h3><button class="link" onclick="go('appointments')">ดูทั้งหมด</button></div>
+      <div class="card" id="latestList"></div>
+    </section>
+
+    <section id="appointments" class="section after-hero">
+      <div class="section-head"><h3>ตารางนัดหมาย</h3><button class="link" onclick="go('add')">+ เพิ่ม</button></div>
+      <div class="filter-tabs">
+        <button class="tab-chip on" onclick="setFilter('all',this)">ทั้งหมด</button>
+        <button class="tab-chip" onclick="setFilter('today',this)">วันนี้</button>
+        <button class="tab-chip" onclick="setFilter('pending',this)">รอคอนเฟิร์ม</button>
+        <button class="tab-chip" onclick="setFilter('done',this)">เสร็จแล้ว</button>
+      </div>
+      <div class="card" id="appointmentList"></div>
+    </section>
+
+    <section id="add" class="section after-hero">
+      <div class="section-head"><h3>เพิ่มนัดหมายใหม่</h3><button class="link" onclick="fillDemo()">เติมตัวอย่าง</button></div>
+      <form class="card form-grid" id="apptForm" onsubmit="saveAppointment(event)">
+        <div class="field"><label>ชื่อลูกค้า</label><input class="input" name="name" required placeholder="เช่น คุณมายด์" /></div>
+        <div class="field"><label>เบอร์โทร / LINE</label><input class="input" name="phone" required placeholder="08x-xxx-xxxx" /></div>
+        <div class="field"><label>บริการ</label><select class="input" name="service" required>
+          <option value="">เลือกบริการ</option>
+          <option>Laser Hair</option>
+          <option>Pico / หน้าใส</option>
+          <option>Vitamin Drip</option>
+          <option>Botox / BXA</option>
+          <option>Filler</option>
+          <option>Lifting</option>
+          <option>Follow-up</option>
+        </select></div>
+        <div class="row-2">
+          <div class="field"><label>วันที่นัด</label><input class="input" type="date" name="date" required /></div>
+          <div class="field"><label>เวลา</label><input class="input" type="time" name="time" required /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>สาขา</label><select class="input" name="branch"><option>สาขาหลัก</option><option>สยาม</option><option>เซ็นทรัล</option><option>หาดใหญ่</option></select></div>
+          <div class="field"><label>ผู้ดูแล</label><select class="input" name="staff"><option>แอดมิน</option><option>Consult 1</option><option>Consult 2</option><option>Doctor</option></select></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>คอร์สคงเหลือ</label><input class="input" type="number" min="0" name="remain" placeholder="เช่น 2" /></div>
+          <div class="field"><label>วันหมดอายุคอร์ส</label><input class="input" type="date" name="expire" /></div>
+        </div>
+        <div class="field"><label>หมายเหตุ</label><textarea class="input" name="note" placeholder="เช่น ขอคอนเฟิร์มก่อน 1 วัน / แพ้ง่าย / มาจากโฆษณา"></textarea></div>
+        <button class="btn-primary" type="submit">บันทึกนัด + จำลองแจ้งเตือน LINE</button>
+        <button class="btn-ghost" type="button" onclick="resetForm()">ล้างฟอร์ม</button>
+      </form>
+    </section>
+
+    <section id="clients" class="section after-hero">
+      <div class="section-head"><h3>ฐานลูกค้า</h3><button class="link" onclick="go('add')">เพิ่มลูกค้า</button></div>
+      <div class="card" id="clientList"></div>
+    </section>
+
+    <section id="alerts" class="section after-hero">
+      <div class="section-head"><h3>แจ้งเตือนสำคัญ</h3><button class="link" onclick="testLine()">ทดสอบ LINE</button></div>
+      <div class="card" id="alertList"></div>
+    </section>
+
+    <section id="flex" class="section after-hero">
+      <div class="section-head"><h3>ตัวอย่าง LINE Flex</h3><button class="link" onclick="toggleJson()">ดู JSON</button></div>
+      <div class="flex-phone" id="flexPreview">
+        <div class="line-bubble">
+          <div class="line-cover">
+            <div class="over">MY DOAYE · NEW BOOKING</div>
+            <h3>มีนัดหมายใหม่ ✨</h3>
+          </div>
+          <div class="line-body">
+            <div class="kv"><b>ลูกค้า</b><span id="flexName">คุณมายด์</span></div>
+            <div class="kv"><b>บริการ</b><span id="flexService">Pico / หน้าใส</span></div>
+            <div class="kv"><b>วันเวลา</b><span id="flexDate">วันนี้ 14:30</span></div>
+            <div class="kv"><b>สาขา</b><span id="flexBranch">สาขาหลัก</span></div>
+            <div class="kv"><b>หมายเหตุ</b><span id="flexNote">คอนเฟิร์มก่อนเข้ารับบริการ</span></div>
+          </div>
+          <div class="line-footer"><a class="line-btn" href="javascript:void(0)">เปิดตารางนัด</a></div>
+        </div>
+      </div>
+      <div id="jsonBox" style="display:none;margin-top:14px"><pre id="flexJson"></pre></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-go="home" onclick="go('home')"><b>🏠</b><span>หน้าแรก</span></button>
+    <button class="nav-item" data-go="appointments" onclick="go('appointments')"><b>📅</b><span>นัดหมาย</span></button>
+    <button class="nav-item add" data-go="add" onclick="go('add')"><b>＋</b><span>เพิ่ม</span></button>
+    <button class="nav-item" data-go="clients" onclick="go('clients')"><b>👥</b><span>ลูกค้า</span></button>
+    <button class="nav-item" data-go="alerts" onclick="go('alerts')"><b>🔔</b><span>เตือน</span></button>
+  </nav>
+
+  <div class="toast" id="toast">บันทึกสำเร็จ</div>
+
+  <script>
+    const STORAGE_KEY = 'my_doaye_demo_v1';
+    const today = new Date();
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const addDays = n => { const d = new Date(); d.setDate(d.getDate()+n); return iso(d); };
+    const demoData = [
+      {id:uid(), name:'คุณมายด์', phone:'089-111-2222', service:'Pico / หน้าใส', date:iso(today), time:'10:30', branch:'สาขาหลัก', staff:'Consult 1', remain:2, expire:addDays(5), status:'pending', note:'มาจาก Facebook Ads'},
+      {id:uid(), name:'คุณแป้ง', phone:'082-333-4444', service:'Laser Hair', date:iso(today), time:'13:00', branch:'สาขาหลัก', staff:'Consult 2', remain:1, expire:addDays(2), status:'pending', note:'คอนเฟิร์มก่อน 1 วัน'},
+      {id:uid(), name:'คุณออม', phone:'091-555-6666', service:'Vitamin Drip', date:addDays(1), time:'15:30', branch:'สาขาหลัก', staff:'แอดมิน', remain:4, expire:addDays(22), status:'pending', note:'ลูกค้าเก่า'},
+      {id:uid(), name:'คุณบีม', phone:'093-777-8888', service:'Follow-up', date:addDays(-1), time:'11:00', branch:'สาขาหลัก', staff:'Doctor', remain:0, expire:addDays(-1), status:'done', note:'ติดตามผลหลังบริการ'}
+    ];
+    let data = loadData();
+    let filter = 'all';
+
+    window.addEventListener('load', () => {
+      setTimeout(()=>document.getElementById('splash').classList.add('hide'), 850);
+      renderAll();
+      buildFlexJson(data[0] || demoData[0]);
+    });
+
+    function uid(){ return 'A' + Date.now().toString(36) + Math.random().toString(36).slice(2,7).toUpperCase(); }
+    function loadData(){
+      try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || demoData; }
+      catch(e){ return demoData; }
+    }
+    function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function thaiDate(dateStr){
+      if(!dateStr) return '-';
+      return new Date(dateStr+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+    }
+    function daysLeft(dateStr){
+      if(!dateStr) return 9999;
+      const a = new Date(iso(new Date())+'T00:00:00');
+      const b = new Date(dateStr+'T00:00:00');
+      return Math.ceil((b-a)/(1000*60*60*24));
+    }
+    function statusPill(status){
+      if(status === 'done') return '<span class="pill ok">เสร็จแล้ว</span>';
+      if(status === 'cancel') return '<span class="pill danger">ยกเลิก</span>';
+      return '<span class="pill warn">รอคอนเฟิร์ม</span>';
+    }
+    function go(id){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.go === id));
+      window.scrollTo({top:0,behavior:'smooth'});
+      renderAll();
+    }
+    function renderAll(){ renderStats(); renderAppointments(); renderLatest(); renderClients(); renderAlerts(); }
+    function renderStats(){
+      const t = iso(today);
+      document.getElementById('statToday').textContent = data.filter(x=>x.date===t).length;
+      document.getElementById('statWait').textContent = data.filter(x=>x.status==='pending').length;
+      document.getElementById('statExpire').textContent = data.filter(x=>daysLeft(x.expire) >= 0 && daysLeft(x.expire) <= 7).length;
+      document.getElementById('statClients').textContent = new Set(data.map(x=>x.phone)).size;
+    }
+    function apptCard(x){
+      return `<div class="appointment">
+        <div class="time"><div>${x.time || '--:--'}<small>${thaiDate(x.date)}</small></div></div>
+        <div class="appt-main"><h4>${x.name}</h4><p>${x.service} · ${x.branch || '-'}</p>${statusPill(x.status)}</div>
+        <button class="round-btn" type="button" onclick='openFlex(${JSON.stringify(x).replace(/'/g,"&#39;")})'>💬</button>
+      </div>`;
+    }
+    function renderLatest(){
+      const list = [...data].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,3);
+      document.getElementById('latestList').innerHTML = list.length ? list.map(apptCard).join('') : empty('ยังไม่มีนัดหมาย');
+    }
+    function renderAppointments(){
+      const t = iso(today);
+      let list = [...data].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+      if(filter==='today') list = list.filter(x=>x.date===t);
+      if(filter==='pending') list = list.filter(x=>x.status==='pending');
+      if(filter==='done') list = list.filter(x=>x.status==='done');
+      document.getElementById('appointmentList').innerHTML = list.length ? list.map(apptCard).join('') : empty('ยังไม่พบคิวในหมวดนี้');
+    }
+    function setFilter(v, btn){
+      filter = v;
+      document.querySelectorAll('.tab-chip').forEach(x=>x.classList.remove('on'));
+      btn.classList.add('on');
+      renderAppointments();
+    }
+    function renderClients(){
+      const seen = new Map();
+      data.forEach(x=>{ if(!seen.has(x.phone)) seen.set(x.phone, x); });
+      const rows = [...seen.values()].map(x=>{
+        const left = daysLeft(x.expire);
+        const pct = Math.max(0, Math.min(100, (Number(x.remain || 0)/5)*100));
+        return `<div class="client"><div class="avatar">${x.name.replace('คุณ','').slice(0,1) || 'C'}</div><div><h4>${x.name}</h4><p>${x.phone} · ล่าสุด ${x.service}</p><div class="package-meter" title="คอร์สคงเหลือ"><i style="--w:${pct}%"></i></div></div><div class="right"><span class="pill ${left<=7?'warn':'dark'}">${left<0?'หมดแล้ว':left+' วัน'}</span><div class="small">คงเหลือ ${x.remain || 0}</div></div></div>`;
+      }).join('');
+      document.getElementById('clientList').innerHTML = rows || empty('ยังไม่มีฐานลูกค้า');
+    }
+    function renderAlerts(){
+      const exp = data.filter(x=>daysLeft(x.expire)<=7).sort((a,b)=>daysLeft(a.expire)-daysLeft(b.expire));
+      const rows = exp.map(x=>{
+        const left = daysLeft(x.expire);
+        return `<div class="appointment"><div class="time"><div>${left<0?'หมด':left}<small>วัน</small></div></div><div class="appt-main"><h4>${x.name}</h4><p>${x.service} · หมดอายุ ${thaiDate(x.expire)}</p><span class="pill ${left<0?'danger':'warn'}">${left<0?'เกินกำหนด':'ควรแจ้งเตือน'}</span></div><button class="round-btn" onclick='openFlex(${JSON.stringify(x).replace(/'/g,"&#39;")})'>🔔</button></div>`;
+      }).join('');
+      document.getElementById('alertList').innerHTML = rows || empty('ยังไม่มีแพ็กเกจใกล้หมด');
+    }
+    function empty(text){ return `<div class="empty"><b>🫧</b>${text}</div>`; }
+
+    function saveAppointment(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const item = Object.fromEntries(fd.entries());
+      item.id = uid(); item.status = 'pending'; item.remain = Number(item.remain || 0);
+      data.unshift(item); persist(); renderAll(); buildFlexJson(item); openFlex(item, false);
+      e.target.reset();
+      showToast('บันทึกนัดแล้ว · จำลองส่ง LINE แจ้งแอดมินสำเร็จ ✨');
+      // Apps Script phase 3: เปิดใช้ส่วนนี้เมื่อมี CODE.gs
+      // google.script.run.withSuccessHandler(renderAll).saveAppointmentToSheet(item);
+    }
+    function resetForm(){ document.getElementById('apptForm').reset(); }
+    function fillDemo(){
+      const f = document.getElementById('apptForm');
+      f.name.value = 'คุณพลอย'; f.phone.value='088-123-4567'; f.service.value='Filler'; f.date.value=addDays(2); f.time.value='16:00'; f.branch.value='สาขาหลัก'; f.staff.value='Consult 1'; f.remain.value=1; f.expire.value=addDays(7); f.note.value='ลูกค้าสนใจโปรจาก LINE OA';
+      showToast('เติมข้อมูลตัวอย่างแล้ว');
+    }
+    function showToast(msg){
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(window.toastTimer); window.toastTimer = setTimeout(()=>t.classList.remove('show'), 2500);
+    }
+    function testLine(){ showToast('ทดสอบแจ้งเตือนไลน์: มีลูกค้าใกล้หมดคอร์ส 1 รายการ 🔔'); }
+    function openFlex(item, jump=true){ buildFlexJson(item); if(jump) go('flex'); }
+    function buildFlexJson(item){
+      item = item || demoData[0];
+      document.getElementById('flexName').textContent = item.name || '-';
+      document.getElementById('flexService').textContent = item.service || '-';
+      document.getElementById('flexDate').textContent = `${thaiDate(item.date)} ${item.time || ''}`;
+      document.getElementById('flexBranch').textContent = item.branch || '-';
+      document.getElementById('flexNote').textContent = item.note || 'ไม่มีหมายเหตุ';
+      const flex = {
+        type:'flex',
+        altText:`My doaye: นัดหมายใหม่ ${item.name || ''}`,
+        contents:{
+          type:'bubble', size:'mega',
+          hero:{ type:'box', layout:'vertical', backgroundColor:'#8F7CFF', paddingAll:'20px', contents:[
+            {type:'text', text:'MY DOAYE · NEW BOOKING', color:'#FFFFFFCC', size:'xs', weight:'bold'},
+            {type:'text', text:'มีนัดหมายใหม่ ✨', color:'#FFFFFF', size:'xl', weight:'bold', margin:'md'}
+          ]},
+          body:{ type:'box', layout:'vertical', spacing:'sm', contents:[
+            kvFlex('ลูกค้า', item.name), kvFlex('บริการ', item.service), kvFlex('วันเวลา', `${thaiDate(item.date)} ${item.time || ''}`), kvFlex('สาขา', item.branch), kvFlex('หมายเหตุ', item.note || '-')
+          ]},
+          footer:{ type:'box', layout:'vertical', contents:[{type:'button', style:'primary', color:'#06C755', action:{type:'uri', label:'เปิดตารางนัด', uri:'https://line.me/'}}] }
+        }
+      };
+      document.getElementById('flexJson').textContent = JSON.stringify(flex, null, 2);
+    }
+    function kvFlex(label, value){ return {type:'box', layout:'horizontal', contents:[{type:'text', text:label, color:'#7D739A', size:'sm', flex:2, weight:'bold'}, {type:'text', text:String(value || '-'), color:'#3E3762', size:'sm', flex:4, wrap:true, align:'end'}]}; }
+    function toggleJson(){ const box = document.getElementById('jsonBox'); box.style.display = box.style.display === 'none' ? 'block' : 'none'; }
+    function searchAll(q){
+      q = q.trim().toLowerCase();
+      if(!q){ renderAll(); return; }
+      const list = data.filter(x => [x.name,x.phone,x.service,x.branch,x.note].join(' ').toLowerCase().includes(q));
+      document.getElementById('latestList').innerHTML = list.length ? list.map(apptCard).join('') : empty('ไม่พบข้อมูลที่ค้นหา');
+      document.getElementById('appointmentList').innerHTML = list.length ? list.map(apptCard).join('') : empty('ไม่พบข้อมูลที่ค้นหา');
+      document.getElementById('clientList').innerHTML = list.length ? list.map(x=>`<div class="client"><div class="avatar">${x.name.replace('คุณ','').slice(0,1) || 'C'}</div><div><h4>${x.name}</h4><p>${x.phone} · ${x.service}</p></div><div class="right"><span class="pill dark">${thaiDate(x.date)}</span></div></div>`).join('') : empty('ไม่พบข้อมูลที่ค้นหา');
+    }
+  </script>
+</body>
+</html>
